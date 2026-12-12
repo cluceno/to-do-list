@@ -2,6 +2,7 @@ export class Project {
     tasks = [];
     
     constructor(name = "") {
+        this.id = crypto.randomUUID();
         this.name = name;
     }
 
@@ -10,8 +11,6 @@ export class Project {
     }
 
     removeTask(id) {
-        if (!id) return;
-        
         const index = this.tasks.findIndex(task => task.id === id);
         if (index === -1) return;
         this.tasks.splice(index, 1);

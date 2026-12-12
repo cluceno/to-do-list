@@ -7,12 +7,16 @@ export class Todo {
         this.dueDate = dueDate;
         this.priority = priority;
         this.completed = false;
-
-
     }
 
-    toggleComplete() {
+    toggle() {
         this.completed = !this.completed;
     }
+
+    update(field, value) {
+        this[field] = value;
+    }
+
+
 }
 
