@@ -1,12 +1,12 @@
 
 export class Todo {
-    constructor(title, description = "", dueDate, priority = "normal") {
-        this.id = crypto.randomUUID();
+    constructor(title, description = "", dueDate, priority = "normal", id, completed) {
+        this.id = id ?? crypto.randomUUID();
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
-        this.completed = false;
+        this.completed = completed ?? false;
     }
 
     toggle() {

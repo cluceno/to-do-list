@@ -1,7 +1,14 @@
+/*
+
+
+
+*/
+
 import { Project } from "./project.js";
 import { Todo } from "./todo.js";
 
 const projects = [];
+const tasks = [];
 
 //Project level functionality 
 

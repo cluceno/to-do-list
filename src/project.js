@@ -1,8 +1,8 @@
 export class Project {
     tasks = [];
     
-    constructor(name = "") {
-        this.id = crypto.randomUUID();
+    constructor(name = "", id) {
+        this.id = id ?? crypto.randomUUID();
         this.name = name;
     }
 
