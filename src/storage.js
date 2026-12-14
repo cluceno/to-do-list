@@ -7,5 +7,4 @@ export function save(projects) {
 export function load() {
     const data = localStorage.getItem(STORAGE_KEY);
     return JSON.parse(data);
-    
 }

@@ -34,6 +34,7 @@ export function getProjects() {
 export function addProject(name) {
     const newProject = new Project(name);
     projects.push(newProject);
+    save(projects);
     return newProject;    
 }
 
@@ -46,12 +47,14 @@ export function renameProject(projectID, newName) {
     const project = findProject(projectID);
     if (!project) return;
     project.rename(newName);
+    save(projects);
 }
 
 export function deleteProject(projectID) {
     const index = projects.findIndex(project => projectID === project.id);
     if (index === -1) return;
     projects.splice(index, 1);
+    save(projects);
 }
 
 export function createTask(projectID, taskData) {
@@ -60,6 +63,7 @@ export function createTask(projectID, taskData) {
 
     const newTask = new Todo(taskData.title, taskData.description, taskData.dueDate, taskData.priority);
     project.addTask(newTask);
+    save(projects);
     return newTask;
 }
 
@@ -69,6 +73,7 @@ export function deleteTask(projectID, taskID) {
     const project = findProject(projectID);
     if (!project) return;
     project.removeTask(taskID);
+    save(projects);
 }
 
 export function toggleTask(projectID, taskID) {
@@ -78,6 +83,7 @@ export function toggleTask(projectID, taskID) {
     const task = project.getTask(taskID);
     if (!task) return;
     task.toggle();
+    save(projects);
 }
 
 export function editTask(projectID, taskID, field, value) {
@@ -87,5 +93,6 @@ export function editTask(projectID, taskID, field, value) {
     if (!task) return;
 
     task.update(field, value);
+    save(projects);
     return task;
 }
