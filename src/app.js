@@ -1,14 +1,29 @@
-/*
-
-
-
-*/
 
 import { Project } from "./project.js";
 import { Todo } from "./todo.js";
+import { save, load } from "./storage.js";
 
 const projects = [];
-const tasks = [];
+
+// Load from storage first 
+
+export function init() {
+    const savedProjects = load();
+    if (savedProjects === null) {
+        const newProject = new Project("Default");
+        projects.push(newProject);
+    } else {
+        savedProjects.forEach(savedProject => {
+            const project = new Project(savedProject.name, savedProject.id);
+
+            savedProject.tasks.forEach(savedTask => {
+                const task = new Todo(savedTask.title, savedTask.description, savedTask.dueDate, savedTask.priority, savedTask.id, savedTask.completed);
+                project.addTask(task);
+            });
+            projects.push(project);
+        });
+    } 
+}
 
 //Project level functionality 
 
