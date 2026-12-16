@@ -3,7 +3,52 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Document</title>
+		<title>To Do App</title>
 	</head>
-	<body></body>
+	<body>
+
+		<header class="banner">
+			<h1>To Do App</h1>
+		</header>
+		<aside class="sidebar">
+			<div class="projects-header">
+				<h2 class="selected-project">Projects</h2>
+				<button class="add-project" aria-label="Add Project">+</button>
+			</div>
+			<ul class="projects"></ul>
+		</aside>
+		<main class="center">
+			<h2 class="selected-project"></h2>
+			<span class="count"></span>
+			<ul class="tasks"></ul>
+
+			<form class="add-task-form">
+
+			<!-- Title input -->
+			<label for="title">Task Name</label>
+			<input type="text" id="title" name="title" required>
+
+			 <!-- Description input -->
+			<label for="description">Description</label>
+			<textarea id="description" name="description" placeholder="Pertinent Task Notes"></textarea>
+
+			<!-- Due date -->
+			 <label for="dueDate">Due Date</label>
+			 <input type="date" id="dueDate" name="dueDate">
+
+			<!-- Priority -->
+			<label for="priority">Priority</label>
+			<select id="priority" name="priority">
+				<option value="high">High</option>
+				<option value="normal" selected>Normal</option>
+				<option value="low">Low</option>
+			</select>
+
+			<!-- Submit -->
+			<button type="submit">Add Task</button>
+
+			</form>
+		</main>
+
+	</body>
 </html>

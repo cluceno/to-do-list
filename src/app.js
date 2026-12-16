@@ -25,6 +25,12 @@ export function init() {
     } 
 }
 
+// Helper function to make sure there are no duplicates 
+
+function checkDuplicate(name) {
+    return projects.some(project => project.name === name);
+}
+
 //Project level functionality 
 
 export function getProjects() {
@@ -32,7 +38,10 @@ export function getProjects() {
 }
 
 export function addProject(name) {
-    const newProject = new Project(name);
+    const nameCleaned = name.trim();
+    if (checkDuplicate(nameCleaned)) return;
+
+    const newProject = new Project(nameCleaned);
     projects.push(newProject);
     save(projects);
     return newProject;    
@@ -43,11 +52,19 @@ function findProject(projectID) {
     return projects.find(project => projectID === project.id);
 }
 
-export function renameProject(projectID, newName) {
+export function renameProject(projectID, newName) {    
+    const newNameClean = newName.trim()
+    
+
     const project = findProject(projectID);
     if (!project) return;
-    project.rename(newName);
+
+    if (project.name === newNameClean) return project; 
+    if (checkDuplicate(newNameClean)) return;
+
+    project.rename(newNameClean);
     save(projects);
+    return project; 
 }
 
 export function deleteProject(projectID) {
