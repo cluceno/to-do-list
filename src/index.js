@@ -1,8 +1,10 @@
 import "./styles.css";
-import { Todo } from "./todo.js";
-import { Project } from "./project.js";
+import { renderProjects } from "./dom.js";
 import * as app from "./app.js";
 
 window.app = app;
 
 app.init();
+
+renderProjects();
+
